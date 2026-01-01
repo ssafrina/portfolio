@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#leadership">Leadership</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="profile-photo">
+                <img src="image/WhatsApp Image 2026-01-01 at 9.03.35 PM.jpeg" alt="Profile Photo">
+            </div>
+            <h1>Hi, I'm Afrina</h1>
+            <p>data analyst</p>
+        </div>
+    </section>
+
+    <section id="leadership" class="section">
+        <h2>Leadership Qualities</h2>
+        <div class="leadership-content">
+            <div class="leadership-item">
+                <h3>College Organization - Clue Mindcraft AI</h3>
+                <p><strong>Position:</strong> Treasurer</p>
+                <p>As a treasurer, I organize and manage many events for the college club. I demonstrate strong organizational and financial management skills while coordinating activities for members.</p>
+            </div>
+            <div class="leadership-item">
+                <h3>Award & Recognition</h3>
+                <p>Received an award from IIT Bombay for Animation, showcasing creativity and technical excellence in animation design.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2>Skills</h2>
+        <div class="skills">
+            <div class="skill-tag">Leadership</div>
+            <div class="skill-tag">Public Relations</div>
+            <div class="skill-tag">Teamwork</div>
+            <div class="skill-tag">Effective Communication</div>
+            <div class="skill-tag">Time Management</div>
+            <div class="skill-tag">Critical Thinking</div>
+            <div class="skill-tag">Project Management</div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <h2>Get in Touch</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Reveal sections on scroll
+        const sections = document.querySelectorAll('.section');
+        const revealSection = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        };
+
+        const sectionObserver = new IntersectionObserver(revealSection, {
+            root: null,
+            threshold: 0.15,
+        });
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+    </script>
+</body>
+
+</html>
